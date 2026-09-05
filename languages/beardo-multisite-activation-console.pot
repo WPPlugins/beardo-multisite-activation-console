@@ -1,0 +1,426 @@
+# Copyright (C) 2026 Beardo.Tools
+# This file is distributed under the GPL-2.0-or-later license.
+msgid ""
+msgstr ""
+"Project-Id-Version: Beardo Multisite Activation Console 1.0.0\n"
+"Report-Msgid-Bugs-To: https://help.beardo.tools\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-08-25T00:00:00+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: beardo-makepot 1.0\n"
+"X-Domain: beardo-multisite-activation-console\n"
+
+#: includes/class-beardo-mac-admin.php:108
+msgid "You do not have permission to view this page."
+msgstr ""
+
+#: includes/class-beardo-mac-admin.php:112
+msgid "Multisite Activation Console"
+msgstr ""
+
+#: includes/class-beardo-mac-admin.php:28
+#: includes/class-beardo-mac-admin.php:29
+msgid "Activation Console"
+msgstr ""
+
+#: includes/class-beardo-mac-audit.php:161
+msgid "System"
+msgstr ""
+
+#: includes/class-beardo-mac-audit.php:170
+msgid "Deleted user #%d"
+msgstr ""
+
+#: includes/class-beardo-mac-audit.php:346
+msgid "Site #%d"
+msgstr ""
+
+#: includes/class-beardo-mac-job-rules.php:138
+msgid "Unknown action."
+msgstr ""
+
+#: includes/class-beardo-mac-job-rules.php:162
+msgid "Plugin is not installed."
+msgstr ""
+
+#: includes/class-beardo-mac-job-rules.php:164
+msgid "This plugin is protected from toggling."
+msgstr ""
+
+#: includes/class-beardo-mac-job-rules.php:181
+msgid "Plugin basename is invalid."
+msgstr ""
+
+#: includes/class-beardo-mac-job-rules.php:183
+msgid "Plugin file exists on disk; use the activate or deactivate actions instead."
+msgstr ""
+
+#: includes/class-beardo-mac-job-rules.php:210
+msgid "Target site does not exist."
+msgstr ""
+
+#: includes/class-beardo-mac-job-rules.php:238
+msgid "Already network active."
+msgstr ""
+
+#: includes/class-beardo-mac-job-rules.php:240
+msgid "Already not network active."
+msgstr ""
+
+#: includes/class-beardo-mac-job-rules.php:292
+msgid "Network-active plugin; site activation would be redundant."
+msgstr ""
+
+#: includes/class-beardo-mac-job-rules.php:294
+msgid "Already active on this site."
+msgstr ""
+
+#: includes/class-beardo-mac-job-rules.php:296
+msgid "Already inactive on this site."
+msgstr ""
+
+#: includes/class-beardo-mac-job-rules.php:298
+msgid "No stale entry on this site."
+msgstr ""
+
+#: includes/class-beardo-mac-job-rules.php:317
+msgid "Ready to remove dead network reference."
+msgstr ""
+
+#: includes/class-beardo-mac-job-rules.php:318
+msgid "No network dead reference present."
+msgstr ""
+
+#: includes/class-beardo-mac-job-rules.php:325
+msgid "Ready to remove dead site reference."
+msgstr ""
+
+#: includes/class-beardo-mac-job-rules.php:326
+msgid "No site dead reference present."
+msgstr ""
+
+#: includes/class-beardo-mac-job-rules.php:337
+msgid "Ready to run."
+msgstr ""
+
+#: includes/class-beardo-mac-rest.php:297
+msgid "Jobs payload must be an array."
+msgstr ""
+
+#: includes/class-beardo-mac-rest.php:305
+msgid "Dry-run payload exceeds the %d-job limit; split the batch."
+msgstr ""
+
+#: includes/class-beardo-mac-rest.php:493
+msgid "Missing plugin: %s"
+msgstr ""
+
+#: src/App.jsx:112
+msgid "Missing file"
+msgstr ""
+
+#: src/App.jsx:123
+msgid "Network"
+msgstr ""
+
+#: src/App.jsx:131
+msgid "Yes"
+msgstr ""
+
+#: src/App.jsx:132
+msgid "No"
+msgstr ""
+
+#: src/App.jsx:148
+msgid "Not network"
+msgstr ""
+
+#: src/App.jsx:159
+msgid "Active sites"
+msgstr ""
+
+#: src/App.jsx:174
+msgid "Stale"
+msgstr ""
+
+#: src/App.jsx:189
+msgid "State summary"
+msgstr ""
+
+#: src/App.jsx:281
+msgid "Needs cleanup"
+msgstr ""
+
+#: src/App.jsx:282
+msgid "Dead references"
+msgstr ""
+
+#: src/App.jsx:309
+msgid "Failed to load matrix."
+msgstr ""
+
+#: src/App.jsx:368
+#: src/App.jsx:480
+msgid "Activation Matrix"
+msgstr ""
+
+#: src/App.jsx:374
+msgid "Review plugin activation state across the network and run safe transitions. Click a status pill to filter the table."
+msgstr ""
+
+#: src/App.jsx:381
+msgid "plugins"
+msgstr ""
+
+#: src/App.jsx:385
+msgid "sites"
+msgstr ""
+
+#: src/App.jsx:394
+msgid "Filter by status"
+msgstr ""
+
+#: src/App.jsx:428
+msgid "Clear filter ×"
+msgstr ""
+
+#: src/App.jsx:440
+msgid "Some plugins have stale per-site entries. Run Clean stale entries to normalize state."
+msgstr ""
+
+#: src/App.jsx:449
+msgid "Missing plugin file references were found. Run Clean dead references to remove orphaned activation entries."
+msgstr ""
+
+#: src/App.jsx:487
+#: src/AuditLog.jsx:153
+msgid "Audit Log"
+msgstr ""
+
+#: src/App.jsx:72
+msgid "Dead reference"
+msgstr ""
+
+#: src/App.jsx:75
+msgid "Network + stale entries"
+msgstr ""
+
+#: src/App.jsx:141
+#: src/App.jsx:276
+#: src/App.jsx:81
+msgid "Network active"
+msgstr ""
+
+#: src/App.jsx:277
+#: src/App.jsx:84
+msgid "Per-site active"
+msgstr ""
+
+#: src/App.jsx:283
+#: src/App.jsx:86
+msgid "Off"
+msgstr ""
+
+#: src/App.jsx:94
+#: src/AuditLog.jsx:218
+#: src/AuditLog.jsx:84
+msgid "Plugin"
+msgstr ""
+
+#: src/AuditLog.jsx:123
+msgid "Failed to load audit log."
+msgstr ""
+
+#: src/AuditLog.jsx:159
+msgid "Every state transition the console has performed, newest first."
+msgstr ""
+
+#: src/AuditLog.jsx:170
+msgid "Refresh"
+msgstr ""
+
+#: src/AuditLog.jsx:190
+msgid "Clear filters"
+msgstr ""
+
+#: src/AuditLog.jsx:206
+msgid "When"
+msgstr ""
+
+#: src/AuditLog.jsx:224
+msgid "Action"
+msgstr ""
+
+#: src/AuditLog.jsx:230
+msgid "Scope"
+msgstr ""
+
+#: src/AuditLog.jsx:242
+msgid "Result"
+msgstr ""
+
+#: src/AuditLog.jsx:248
+msgid "Message"
+msgstr ""
+
+#: src/AuditLog.jsx:263
+msgid "No activity matches the current filters."
+msgstr ""
+
+#: src/AuditLog.jsx:267
+msgid "No activity recorded yet."
+msgstr ""
+
+#: src/AuditLog.jsx:212
+#: src/AuditLog.jsx:54
+msgid "User"
+msgstr ""
+
+#: src/AuditLog.jsx:58
+msgid "All users"
+msgstr ""
+
+#: src/AuditLog.jsx:236
+#: src/AuditLog.jsx:69
+msgid "Site"
+msgstr ""
+
+#: src/AuditLog.jsx:73
+msgid "All sites"
+msgstr ""
+
+#: src/AuditLog.jsx:88
+msgid "All plugins"
+msgstr ""
+
+#: src/RunModal.jsx:197
+msgid "Running %1$d of %2$d…"
+msgstr ""
+
+#: src/RunModal.jsx:221
+msgid "Site %d"
+msgstr ""
+
+#: src/RunModal.jsx:241
+msgid "Activate %1$s on %2$s"
+msgstr ""
+
+#: src/RunModal.jsx:246
+msgid "Deactivate %1$s on %2$s"
+msgstr ""
+
+#: src/RunModal.jsx:251
+msgid "Remove stale entry for %1$s on %2$s"
+msgstr ""
+
+#: src/RunModal.jsx:256
+msgid "Remove dead reference to %1$s on %2$s"
+msgstr ""
+
+#: src/RunModal.jsx:263
+msgid "Network activate %1$s"
+msgstr ""
+
+#: src/RunModal.jsx:268
+msgid "Network deactivate %1$s"
+msgstr ""
+
+#: src/RunModal.jsx:273
+msgid "Network deactivate %1$s (with cleanup)"
+msgstr ""
+
+#: src/RunModal.jsx:278
+msgid "Remove dead network reference to %1$s"
+msgstr ""
+
+#: src/RunModal.jsx:324
+msgid "Nothing to do for the current selection."
+msgstr ""
+
+#: src/RunModal.jsx:330
+msgid "Close"
+msgstr ""
+
+#: src/RunModal.jsx:341
+msgid "Per-site scope"
+msgstr ""
+
+#: src/RunModal.jsx:347
+msgid "Choose which sites receive the site-scoped jobs in this run."
+msgstr ""
+
+#: src/RunModal.jsx:354
+msgid "Select all"
+msgstr ""
+
+#: src/RunModal.jsx:363
+msgid "Clear all"
+msgstr ""
+
+#: src/RunModal.jsx:372
+msgid "%1$d of %2$d sites selected"
+msgstr ""
+
+#: src/RunModal.jsx:398
+msgid "This will run %1$d operation(s) across %2$d plugin(s)."
+msgstr ""
+
+#: src/RunModal.jsx:411
+msgid "Running backend health check…"
+msgstr ""
+
+#: src/RunModal.jsx:432
+msgid "Health check: %1$d runnable, %2$d skipped, %3$d blocked."
+msgstr ""
+
+#: src/RunModal.jsx:453
+msgid "…and %d more"
+msgstr ""
+
+#: src/RunModal.jsx:465
+msgid "Select at least one site to run this operation."
+msgstr ""
+
+#: src/RunModal.jsx:478
+msgid "Run"
+msgstr ""
+
+#: src/RunModal.jsx:481
+msgid "Cancel"
+msgstr ""
+
+#: src/RunModal.jsx:495
+msgid "%1$d ok, %2$d failed, %3$d skipped."
+msgstr ""
+
+#: src/RunModal.jsx:505
+msgid "Done"
+msgstr ""
+
+#: src/RunModal.jsx:93
+msgid "Failed to run backend health check."
+msgstr ""
+
+#: src/lib.js:20
+msgid "Convert to per-site"
+msgstr ""
+
+#: src/lib.js:24
+msgid "Convert to network"
+msgstr ""
+
+#: src/lib.js:28
+msgid "Off everywhere"
+msgstr ""
+
+#: src/lib.js:29
+msgid "Clean stale entries"
+msgstr ""
+
+#: src/lib.js:33
+msgid "Clean dead references"
+msgstr ""
