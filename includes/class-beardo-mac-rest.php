@@ -9,6 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *   POST beardo-mac/v1/job     -> run ONE validated transition (the isolation unit)
  *   POST beardo-mac/v1/dry-run -> validate and classify a batch before execution
  *   GET  beardo-mac/v1/audit   -> recent audit entries with the acting user resolved
+ *   GET  beardo-mac/v1/audit/export -> CSV/Excel download (see Beardo_MAC_Export_Route)
  *
  * Auth: REST cookie auth already enforces the wp_rest nonce before our
  * permission_callback runs; the callback then requires super admin. Each posted
@@ -37,8 +38,16 @@ class Beardo_MAC_Rest {
 	 */
 	private $rules;
 
+	/**
+	 * Audit export route (args + callback).
+	 *
+	 * @var Beardo_MAC_Export_Route
+	 */
+	private $export_route;
+
 	public function __construct() {
-		$this->rules = new Beardo_MAC_Job_Rules();
+		$this->rules        = new Beardo_MAC_Job_Rules();
+		$this->export_route = new Beardo_MAC_Export_Route();
 	}
 
 	/**
@@ -49,7 +58,7 @@ class Beardo_MAC_Rest {
 	}
 
 	/**
-	 * Register both routes.
+	 * Register every route.
 	 */
 	public function routes() {
 		register_rest_route(
@@ -94,6 +103,17 @@ class Beardo_MAC_Rest {
 				'args'                => $this->audit_args(),
 			)
 		);
+
+		register_rest_route(
+			self::NS,
+			'/audit/export',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => array( $this->export_route, 'handle' ),
+				'permission_callback' => array( $this, 'can_manage' ),
+				'args'                => $this->export_route->args( $this->audit_args() ),
+			)
+		);
 	}
 
 	/**
@@ -129,11 +149,7 @@ class Beardo_MAC_Rest {
 	 */
 	public function get_audit( WP_REST_Request $request ) {
 		$audit   = new Beardo_MAC_Audit();
-		$filters = array(
-			'user_id' => absint( $request->get_param( self::ARG_USER ) ),
-			'blog_id' => absint( $request->get_param( self::ARG_BLOG ) ),
-			'plugin'  => (string) $request->get_param( self::ARG_PLUGIN ),
-		);
+		$filters = Beardo_MAC_Export_Route::filters( $request );
 
 		return rest_ensure_response(
 			array(

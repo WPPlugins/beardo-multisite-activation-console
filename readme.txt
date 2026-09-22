@@ -5,7 +5,7 @@ Tags: multisite, network, plugins, activation, audit
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,6 +38,8 @@ Deleted a plugin from the server but WordPress still thinks it's active somewher
 = Logs =
 
 Every change is written to a network-wide audit log: who did it, on which site, what they changed, and whether it worked. Filter by person, site, or plugin. When a client asks "who turned that off?", you'll have the answer in seconds.
+
+Need the log outside WordPress? Export it as a CSV or Excel (.xlsx) file straight from the Audit tab — either the filtered view you're looking at or the whole log — ready for a client report, a compliance review, or a spreadsheet.
 
 = Guardrails =
 
@@ -123,6 +125,12 @@ The audit log table is removed. Nothing else on your network is touched — your
 
 == Changelog ==
 
+= 1.1.0 =
+* New: Export the audit log as CSV or Excel (.xlsx) from the Audit tab. Choose between the currently filtered entries and the full log. Exports include every matching entry, not just the rows on screen (up to 10,000 rows per file).
+* CSV exports are protected against spreadsheet formula injection.
+* Excel export requires PHP's zip extension; a clear message is shown if it is missing.
+* Tested up to WordPress 7.1.
+
 = 1.0.0 =
 * Initial public release.
 * Activation matrix — every plugin's state (network active, per-site active, or off) across all subsites in a single DataViews grid
@@ -138,6 +146,9 @@ The audit log table is removed. Nothing else on your network is touched — your
 This release follows an internal beta series; 1.0.0 is the first version published to WordPress.org.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Adds CSV and Excel export of the audit log. No database changes; safe to update.
 
 = 1.0.0 =
 First public release.

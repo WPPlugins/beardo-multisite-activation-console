@@ -20,6 +20,10 @@ class Beardo_MAC_Audit {
 	const CACHE_VERSION_KEY = 'beardo_mac_audit_version';
 	const CACHE_TTL         = 60;
 
+	// Export reads every matching row; this cap only stops a runaway table
+	// from exhausting memory on one request.
+	const EXPORT_MAX_ROWS = 10000;
+
 	/**
 	 * Fully-qualified table name on the network base prefix.
 	 *
@@ -129,9 +133,30 @@ class Beardo_MAC_Audit {
 	 * @return array<int,array>
 	 */
 	public function recent_entries( $limit = 50, array $filters = array() ) {
+		return $this->shape_entries( (array) $this->get_recent( $limit, $filters ) );
+	}
+
+	/**
+	 * Every matching audit row shaped for export, newest first, without the
+	 * 200-row view cap (bounded only by EXPORT_MAX_ROWS as a runaway guard).
+	 *
+	 * @param array $filters Optional user_id, blog_id, plugin.
+	 * @return array<int,array>
+	 */
+	public function export_entries( array $filters = array() ) {
+		return $this->shape_entries( (array) $this->query_rows( self::EXPORT_MAX_ROWS, $filters ) );
+	}
+
+	/**
+	 * Shape raw table rows for the REST client / exporter.
+	 *
+	 * @param array $rows Raw rows.
+	 * @return array<int,array>
+	 */
+	private function shape_entries( array $rows ) {
 		$entries = array();
 
-		foreach ( (array) $this->get_recent( $limit, $filters ) as $row ) {
+		foreach ( $rows as $row ) {
 			$blog_id   = (int) ( $row['blog_id'] ?? 0 );
 			$entries[] = array(
 				'id'         => (int) ( $row['id'] ?? 0 ),
@@ -178,9 +203,21 @@ class Beardo_MAC_Audit {
 	 * @return array
 	 */
 	public function get_recent( $limit = 50, array $filters = array() ) {
+		return $this->query_rows( max( 1, min( 200, absint( $limit ) ) ), $filters );
+	}
+
+	/**
+	 * Newest-first rows matching the filters, capped at $limit. Callers bound
+	 * the limit; this is the one place the audit table is read.
+	 *
+	 * @param int   $limit   Already-bounded row cap.
+	 * @param array $filters Optional user_id, blog_id, plugin.
+	 * @return array
+	 */
+	private function query_rows( $limit, array $filters ) {
 		global $wpdb;
 
-		$limit = max( 1, min( 200, absint( $limit ) ) );
+		$limit = absint( $limit );
 
 		list( $where, $params ) = $this->where_clause( $filters );
 
