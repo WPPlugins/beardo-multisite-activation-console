@@ -5,7 +5,7 @@ Tags: multisite, network, plugins, activation, audit
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -125,6 +125,11 @@ The audit log table is removed. Nothing else on your network is touched — your
 
 == Changelog ==
 
+= 1.1.1 =
+* Security hardening: stale-entry cleanup is refused unless the plugin is still network active, so it can never switch a plugin off on a site without running its deactivation hook.
+* Security hardening: per-site activation is refused for network-only plugins, matching WordPress core.
+* Security hardening: stricter validation of console REST requests.
+
 = 1.1.0 =
 * New: Export the audit log as CSV or Excel (.xlsx) from the Audit tab. Choose between the currently filtered entries and the full log. Exports include every matching entry, not just the rows on screen (up to 10,000 rows per file).
 * CSV exports are protected against spreadsheet formula injection.
@@ -146,6 +151,9 @@ The audit log table is removed. Nothing else on your network is touched — your
 This release follows an internal beta series; 1.0.0 is the first version published to WordPress.org.
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+Security hardening release. No database changes; recommended for all users.
 
 = 1.1.0 =
 Adds CSV and Excel export of the audit log. No database changes; safe to update.

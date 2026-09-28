@@ -162,8 +162,35 @@ class Beardo_MAC_Job_Rules {
 			$result = new WP_Error( 'beardo_mac_unknown_plugin', __( 'Plugin is not installed.', 'beardo-multisite-activation-console' ), array( 'status' => 400 ) );
 		} elseif ( in_array( $plugin, Beardo_MAC::protected_plugins(), true ) ) {
 			$result = new WP_Error( 'beardo_mac_protected', __( 'This plugin is protected from toggling.', 'beardo-multisite-activation-console' ), array( 'status' => 400 ) );
+		} elseif ( Beardo_MAC_Engine::ACTION_ACTIVATE_SITE === $action && is_network_only_plugin( $plugin ) ) {
+			// Core refuses per-site activation of "Network: true" plugins; so do we.
+			$result = new WP_Error( 'beardo_mac_network_only', __( 'This plugin can only be network activated.', 'beardo-multisite-activation-console' ), array( 'status' => 400 ) );
 		}
 		return $result;
+	}
+
+	/**
+	 * Live-state preconditions checked immediately before a job runs.
+	 *
+	 * Validation only proves the job is well formed. Clean-stale strips a
+	 * plugin from a site's active_plugins WITHOUT firing its deactivation
+	 * hook, which is only safe while the plugin is still network active.
+	 * Otherwise it would silently switch the plugin off on that site.
+	 *
+	 * @param string $action Action.
+	 * @param string $plugin Plugin basename.
+	 * @return WP_Error|null
+	 */
+	public function check_run_preconditions( $action, $plugin ) {
+		$error = null;
+		if ( Beardo_MAC_Engine::ACTION_CLEAN_STALE === $action && ! is_plugin_active_for_network( $plugin ) ) {
+			$error = new WP_Error(
+				'beardo_mac_not_stale',
+				__( 'Plugin is not network active, so this site entry is not stale. Use deactivate instead.', 'beardo-multisite-activation-console' ),
+				array( 'status' => 409 )
+			);
+		}
+		return $error;
 	}
 
 	/**

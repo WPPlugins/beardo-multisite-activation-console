@@ -168,14 +168,22 @@ class Beardo_MAC_Rest {
 		return array(
 			self::ARG_ACTION => array(
 				'required'          => true,
+				'type'              => 'string',
+				'enum'              => Beardo_MAC_Engine::allowed_actions(),
+				'validate_callback' => 'rest_validate_request_arg',
 				'sanitize_callback' => 'sanitize_key',
 			),
 			self::ARG_PLUGIN => array(
 				'required'          => true,
+				'type'              => 'string',
+				'validate_callback' => 'rest_validate_request_arg',
 				'sanitize_callback' => 'sanitize_text_field',
 			),
 			self::ARG_BLOG   => array(
 				'required'          => false,
+				'type'              => 'integer',
+				'minimum'           => 0,
+				'validate_callback' => 'rest_validate_request_arg',
 				'sanitize_callback' => 'absint',
 				'default'           => 0,
 			),
@@ -191,6 +199,9 @@ class Beardo_MAC_Rest {
 		return array(
 			self::ARG_JOBS => array(
 				'required' => true,
+				'type'     => 'array',
+				'maxItems' => self::MAX_DRY_RUN_JOBS,
+				'items'    => array( 'type' => 'object' ),
 			),
 		);
 	}
@@ -283,6 +294,9 @@ class Beardo_MAC_Rest {
 		$blog_id = absint( $request->get_param( self::ARG_BLOG ) );
 
 		$error = $this->rules->validate( $action, $plugin, $blog_id );
+		if ( null === $error ) {
+			$error = $this->rules->check_run_preconditions( $action, $plugin );
+		}
 		if ( is_wp_error( $error ) ) {
 			return $error;
 		}

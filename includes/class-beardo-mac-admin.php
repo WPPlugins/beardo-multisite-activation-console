@@ -101,7 +101,9 @@ class Beardo_MAC_Admin {
 
 	/**
 	 * Render the page shell: heading + React root. The Activation Matrix and
-	 * Audit Log tabs render client-side inside #beardo-mac-root.
+	 * Audit Log tabs render client-side inside #beardo-mac-root. The root
+	 * carries .beardo-mac-console, the class the stylesheet's token layer
+	 * and DataViews overrides are scoped to.
 	 */
 	public function render_page() {
 		if ( ! current_user_can( Beardo_MAC::CAPABILITY ) ) {
@@ -110,7 +112,7 @@ class Beardo_MAC_Admin {
 
 		echo '<div class="wrap">';
 		echo '<h1>' . esc_html__( 'Multisite Activation Console', 'beardo-multisite-activation-console' ) . '</h1>';
-		echo '<div id="beardo-mac-root"></div>';
+		echo '<div id="beardo-mac-root" class="beardo-mac-console"></div>';
 		echo '</div>';
 	}
 }
