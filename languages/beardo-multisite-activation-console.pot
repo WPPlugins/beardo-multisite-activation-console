@@ -1,41 +1,145 @@
 # Copyright (C) 2026 Beardo.Tools
-# This file is distributed under the GPL-2.0-or-later license.
+# This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Beardo Multisite Activation Console 1.1.1\n"
-"Report-Msgid-Bugs-To: https://help.beardo.tools\n"
+"Project-Id-Version: Beardo Multisite Activation Console 1.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/beardo-multisite-activation-console\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-25T00:00:00+00:00\n"
+"POT-Creation-Date: 2026-11-18T03:04:32+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: beardo-makepot 1.0\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: beardo-multisite-activation-console\n"
 
-#: includes/class-beardo-mac-admin.php:108
-msgid "You do not have permission to view this page."
+#. Plugin Name of the plugin
+#: beardo-multisite-activation-console.php
+msgid "Beardo Multisite Activation Console"
 msgstr ""
 
-#: includes/class-beardo-mac-admin.php:112
-msgid "Multisite Activation Console"
+#. Plugin URI of the plugin
+#: beardo-multisite-activation-console.php
+msgid "https://beardo.tools/plugins/multisite-activation-console/"
 msgstr ""
 
-#: includes/class-beardo-mac-admin.php:28
-#: includes/class-beardo-mac-admin.php:29
+#. Description of the plugin
+#: beardo-multisite-activation-console.php
+msgid "Network-admin console to view and safely transition plugin activation"
+msgstr ""
+
+#. Author of the plugin
+#: beardo-multisite-activation-console.php
+msgid "Beardo.Tools"
+msgstr ""
+
+#: includes/class-beardo-mac-admin.php:35
+#: src/App.jsx:402
+msgid "Activation Matrix"
+msgstr ""
+
+#: includes/class-beardo-mac-admin.php:36
+#: src/AuditLog.jsx:206
+msgid "Audit Log"
+msgstr ""
+
+#. translators: 1: name of the open section, 2: the rest of the browser title.
+#: includes/class-beardo-mac-admin.php:63
+#, php-format
+msgid "%1$s ‹ %2$s"
+msgstr ""
+
+#: includes/class-beardo-mac-admin.php:86
+#: includes/class-beardo-mac-admin.php:87
 msgid "Activation Console"
 msgstr ""
 
-#: includes/class-beardo-mac-audit.php:161
+#: includes/class-beardo-mac-admin.php:172
+msgid "You do not have permission to view this page."
+msgstr ""
+
+#: includes/class-beardo-mac-admin.php:178
+msgid "Multisite Activation Console"
+msgstr ""
+
+#: includes/class-beardo-mac-admin.php:192
+msgid "Activation Console sections"
+msgstr ""
+
+#: includes/class-beardo-mac-audit-export.php:39
+msgid "ID"
+msgstr ""
+
+#: includes/class-beardo-mac-audit-export.php:40
+#: src/AuditLog.jsx:287
+msgid "When"
+msgstr ""
+
+#: includes/class-beardo-mac-audit-export.php:41
+#: src/AuditLog.jsx:97
+#: src/AuditLog.jsx:293
+msgid "User"
+msgstr ""
+
+#: includes/class-beardo-mac-audit-export.php:42
+#: src/App.jsx:128
+#: src/AuditLog.jsx:127
+#: src/AuditLog.jsx:299
+msgid "Plugin"
+msgstr ""
+
+#: includes/class-beardo-mac-audit-export.php:43
+#: src/AuditLog.jsx:305
+msgid "Action"
+msgstr ""
+
+#: includes/class-beardo-mac-audit-export.php:44
+#: src/AuditLog.jsx:311
+msgid "Scope"
+msgstr ""
+
+#: includes/class-beardo-mac-audit-export.php:45
+msgid "Site ID"
+msgstr ""
+
+#: includes/class-beardo-mac-audit-export.php:46
+#: src/AuditLog.jsx:112
+#: src/AuditLog.jsx:317
+msgid "Site"
+msgstr ""
+
+#: includes/class-beardo-mac-audit-export.php:47
+#: src/AuditLog.jsx:323
+msgid "Result"
+msgstr ""
+
+#: includes/class-beardo-mac-audit-export.php:48
+#: src/AuditLog.jsx:329
+msgid "Message"
+msgstr ""
+
+#: includes/class-beardo-mac-audit-export.php:178
+msgid "Excel export needs the PHP zip extension on this server. Use CSV instead."
+msgstr ""
+
+#: includes/class-beardo-mac-audit-export.php:190
+msgid "Could not build the Excel workbook."
+msgstr ""
+
+#: includes/class-beardo-mac-audit.php:186
 msgid "System"
 msgstr ""
 
-#: includes/class-beardo-mac-audit.php:170
+#. translators: %d: numeric ID of a user that no longer exists.
+#: includes/class-beardo-mac-audit.php:195
+#, php-format
 msgid "Deleted user #%d"
 msgstr ""
 
-#: includes/class-beardo-mac-audit.php:346
+#. translators: %d: numeric ID of a site that no longer exists.
+#: includes/class-beardo-mac-audit.php:383
+#, php-format
 msgid "Site #%d"
 msgstr ""
 
@@ -51,289 +155,375 @@ msgstr ""
 msgid "This plugin is protected from toggling."
 msgstr ""
 
-#: includes/class-beardo-mac-job-rules.php:181
+#: includes/class-beardo-mac-job-rules.php:167
+msgid "This plugin can only be network activated."
+msgstr ""
+
+#: includes/class-beardo-mac-job-rules.php:189
+msgid "Plugin is not network active, so this site entry is not stale. Use deactivate instead."
+msgstr ""
+
+#: includes/class-beardo-mac-job-rules.php:208
 msgid "Plugin basename is invalid."
 msgstr ""
 
-#: includes/class-beardo-mac-job-rules.php:183
+#: includes/class-beardo-mac-job-rules.php:210
 msgid "Plugin file exists on disk; use the activate or deactivate actions instead."
 msgstr ""
 
-#: includes/class-beardo-mac-job-rules.php:210
+#: includes/class-beardo-mac-job-rules.php:237
 msgid "Target site does not exist."
 msgstr ""
 
-#: includes/class-beardo-mac-job-rules.php:238
+#: includes/class-beardo-mac-job-rules.php:265
 msgid "Already network active."
 msgstr ""
 
-#: includes/class-beardo-mac-job-rules.php:240
+#: includes/class-beardo-mac-job-rules.php:267
 msgid "Already not network active."
 msgstr ""
 
-#: includes/class-beardo-mac-job-rules.php:292
+#: includes/class-beardo-mac-job-rules.php:319
 msgid "Network-active plugin; site activation would be redundant."
 msgstr ""
 
-#: includes/class-beardo-mac-job-rules.php:294
+#: includes/class-beardo-mac-job-rules.php:321
 msgid "Already active on this site."
 msgstr ""
 
-#: includes/class-beardo-mac-job-rules.php:296
+#: includes/class-beardo-mac-job-rules.php:323
 msgid "Already inactive on this site."
 msgstr ""
 
-#: includes/class-beardo-mac-job-rules.php:298
+#: includes/class-beardo-mac-job-rules.php:325
 msgid "No stale entry on this site."
 msgstr ""
 
-#: includes/class-beardo-mac-job-rules.php:317
+#: includes/class-beardo-mac-job-rules.php:344
 msgid "Ready to remove dead network reference."
 msgstr ""
 
-#: includes/class-beardo-mac-job-rules.php:318
+#: includes/class-beardo-mac-job-rules.php:345
 msgid "No network dead reference present."
 msgstr ""
 
-#: includes/class-beardo-mac-job-rules.php:325
+#: includes/class-beardo-mac-job-rules.php:352
 msgid "Ready to remove dead site reference."
 msgstr ""
 
-#: includes/class-beardo-mac-job-rules.php:326
+#: includes/class-beardo-mac-job-rules.php:353
 msgid "No site dead reference present."
 msgstr ""
 
-#: includes/class-beardo-mac-job-rules.php:337
+#: includes/class-beardo-mac-job-rules.php:364
 msgid "Ready to run."
 msgstr ""
 
-#: includes/class-beardo-mac-rest.php:297
+#: includes/class-beardo-mac-rest.php:348
 msgid "Jobs payload must be an array."
 msgstr ""
 
-#: includes/class-beardo-mac-rest.php:305
+#. translators: %d: maximum number of jobs accepted in one dry-run request.
+#: includes/class-beardo-mac-rest.php:356
+#, php-format
 msgid "Dry-run payload exceeds the %d-job limit; split the batch."
 msgstr ""
 
-#: includes/class-beardo-mac-rest.php:493
+#. translators: %s: plugin basename (folder/file.php) of a missing plugin.
+#: includes/class-beardo-mac-rest.php:544
+#, php-format
 msgid "Missing plugin: %s"
 msgstr ""
 
-#: src/App.jsx:112
-msgid "Missing file"
+#: src/ActiveSitesModal.jsx:39
+msgid "Plugins"
 msgstr ""
 
-#: src/App.jsx:123
-msgid "Network"
+#: src/ActiveSitesModal.jsx:47
+msgid "Visit"
 msgstr ""
 
-#: src/App.jsx:131
-msgid "Yes"
+#. translators: %s: plugin name.
+#: src/ActiveSitesModal.jsx:90
+#, js-format
+msgid "Sites running %s"
 msgstr ""
 
-#: src/App.jsx:132
-msgid "No"
+#: src/ActiveSitesModal.jsx:98
+msgid "Network active, so it runs on every site. Network activation is managed on the network Plugins screen."
 msgstr ""
 
-#: src/App.jsx:148
-msgid "Not network"
+#: src/ActiveSitesModal.jsx:104
+msgid "Open network Plugins"
 msgstr ""
 
-#: src/App.jsx:159
-msgid "Active sites"
+#: src/ActiveSitesModal.jsx:116
+msgid "Search sites"
 msgstr ""
 
-#: src/App.jsx:174
-msgid "Stale"
+#. translators: 1: number of sites listed, 2: number of sites running the plugin.
+#: src/ActiveSitesModal.jsx:128
+#, js-format
+msgid "Showing %1$d of %2$d sites"
 msgstr ""
 
-#: src/App.jsx:189
-msgid "State summary"
+#: src/ActiveSitesModal.jsx:145
+msgid "No sites match that search."
 msgstr ""
 
-#: src/App.jsx:281
-msgid "Needs cleanup"
-msgstr ""
-
-#: src/App.jsx:282
-msgid "Dead references"
-msgstr ""
-
-#: src/App.jsx:309
-msgid "Failed to load matrix."
-msgstr ""
-
-#: src/App.jsx:368
-#: src/App.jsx:480
-msgid "Activation Matrix"
-msgstr ""
-
-#: src/App.jsx:374
-msgid "Review plugin activation state across the network and run safe transitions. Click a status pill to filter the table."
-msgstr ""
-
-#: src/App.jsx:381
-msgid "plugins"
-msgstr ""
-
-#: src/App.jsx:385
-msgid "sites"
-msgstr ""
-
-#: src/App.jsx:394
-msgid "Filter by status"
-msgstr ""
-
-#: src/App.jsx:428
-msgid "Clear filter ×"
-msgstr ""
-
-#: src/App.jsx:440
-msgid "Some plugins have stale per-site entries. Run Clean stale entries to normalize state."
-msgstr ""
-
-#: src/App.jsx:449
-msgid "Missing plugin file references were found. Run Clean dead references to remove orphaned activation entries."
-msgstr ""
-
-#: src/App.jsx:487
-#: src/AuditLog.jsx:153
-msgid "Audit Log"
-msgstr ""
-
-#: src/App.jsx:72
+#: src/App.jsx:73
 msgid "Dead reference"
 msgstr ""
 
-#: src/App.jsx:75
+#: src/App.jsx:76
 msgid "Network + stale entries"
 msgstr ""
 
-#: src/App.jsx:141
-#: src/App.jsx:276
-#: src/App.jsx:81
+#: src/App.jsx:82
+#: src/App.jsx:175
+#: src/App.jsx:307
 msgid "Network active"
 msgstr ""
 
-#: src/App.jsx:277
-#: src/App.jsx:84
+#: src/App.jsx:85
+#: src/App.jsx:308
 msgid "Per-site active"
 msgstr ""
 
-#: src/App.jsx:283
-#: src/App.jsx:86
+#: src/App.jsx:87
+#: src/App.jsx:314
 msgid "Off"
 msgstr ""
 
-#: src/App.jsx:94
-#: src/AuditLog.jsx:218
-#: src/AuditLog.jsx:84
-msgid "Plugin"
+#. translators: 1: plugin name, 2: number of sites it is active on, 3: total number of sites.
+#: src/App.jsx:109
+#, js-format
+msgid "%1$s is active on %2$d of %3$d sites. Show which sites."
 msgstr ""
 
-#: src/AuditLog.jsx:123
-msgid "Failed to load audit log."
+#: src/App.jsx:146
+msgid "Missing file"
 msgstr ""
 
-#: src/AuditLog.jsx:159
-msgid "Every state transition the console has performed, newest first."
+#: src/App.jsx:157
+msgid "Network"
 msgstr ""
 
-#: src/AuditLog.jsx:170
-msgid "Refresh"
+#: src/App.jsx:165
+msgid "Yes"
 msgstr ""
 
-#: src/AuditLog.jsx:190
-msgid "Clear filters"
+#: src/App.jsx:166
+msgid "No"
 msgstr ""
 
-#: src/AuditLog.jsx:206
-msgid "When"
+#: src/App.jsx:182
+msgid "Not network"
 msgstr ""
 
-#: src/AuditLog.jsx:224
-msgid "Action"
+#: src/App.jsx:193
+msgid "Active sites"
 msgstr ""
 
-#: src/AuditLog.jsx:230
-msgid "Scope"
+#: src/App.jsx:205
+msgid "Stale"
 msgstr ""
 
-#: src/AuditLog.jsx:242
-msgid "Result"
+#: src/App.jsx:220
+msgid "State summary"
 msgstr ""
 
-#: src/AuditLog.jsx:248
-msgid "Message"
+#: src/App.jsx:312
+msgid "Needs cleanup"
 msgstr ""
 
-#: src/AuditLog.jsx:263
-msgid "No activity matches the current filters."
+#: src/App.jsx:313
+msgid "Dead references"
 msgstr ""
 
-#: src/AuditLog.jsx:267
-msgid "No activity recorded yet."
+#: src/App.jsx:343
+msgid "Failed to load matrix."
 msgstr ""
 
-#: src/AuditLog.jsx:212
-#: src/AuditLog.jsx:54
-msgid "User"
+#: src/App.jsx:408
+msgid "Review plugin activation state across the network and run safe transitions. Click a status pill to filter the table."
 msgstr ""
 
+#: src/App.jsx:415
+msgid "plugins"
+msgstr ""
+
+#: src/App.jsx:419
+msgid "sites"
+msgstr ""
+
+#: src/App.jsx:428
+msgid "Filter by status"
+msgstr ""
+
+#: src/App.jsx:462
+msgid "Clear filter ×"
+msgstr ""
+
+#: src/App.jsx:474
+msgid "Some plugins have stale per-site entries. Run Clean stale entries to normalize state."
+msgstr ""
+
+#: src/App.jsx:483
+msgid "Missing plugin file references were found. Run Clean dead references to remove orphaned activation entries."
+msgstr ""
+
+#: src/audit-export.js:10
+msgid "CSV"
+msgstr ""
+
+#: src/audit-export.js:11
+msgid "Excel (.xlsx)"
+msgstr ""
+
+#: src/audit-export.js:15
+msgid "Filtered results"
+msgstr ""
+
+#: src/audit-export.js:16
+msgid "All entries"
+msgstr ""
+
+#: src/audit-export.js:65
+msgid "Export failed."
+msgstr ""
+
+#. translators: 1: export scope ("Filtered results" / "All entries"), 2: file format ("CSV" / "Excel").
 #: src/AuditLog.jsx:58
+#, js-format
+msgid "%1$s as %2$s"
+msgstr ""
+
+#: src/AuditLog.jsx:101
 msgid "All users"
 msgstr ""
 
-#: src/AuditLog.jsx:236
-#: src/AuditLog.jsx:69
-msgid "Site"
-msgstr ""
-
-#: src/AuditLog.jsx:73
+#: src/AuditLog.jsx:116
 msgid "All sites"
 msgstr ""
 
-#: src/AuditLog.jsx:88
+#: src/AuditLog.jsx:131
 msgid "All plugins"
 msgstr ""
 
+#: src/AuditLog.jsx:168
+msgid "Failed to load audit log."
+msgstr ""
+
+#: src/AuditLog.jsx:212
+msgid "Every state transition the console has performed, newest first."
+msgstr ""
+
+#: src/AuditLog.jsx:221
+msgid "Export"
+msgstr ""
+
+#: src/AuditLog.jsx:225
+msgid "Export audit log"
+msgstr ""
+
+#: src/AuditLog.jsx:241
+msgid "Refresh"
+msgstr ""
+
+#: src/AuditLog.jsx:271
+msgid "Clear filters"
+msgstr ""
+
+#: src/AuditLog.jsx:344
+msgid "No activity matches the current filters."
+msgstr ""
+
+#: src/AuditLog.jsx:348
+msgid "No activity recorded yet."
+msgstr ""
+
+#: src/lib.js:20
+msgid "Convert to per-site"
+msgstr ""
+
+#: src/lib.js:24
+msgid "Convert to network"
+msgstr ""
+
+#: src/lib.js:28
+msgid "Off everywhere"
+msgstr ""
+
+#: src/lib.js:29
+msgid "Clean stale entries"
+msgstr ""
+
+#: src/lib.js:33
+msgid "Clean dead references"
+msgstr ""
+
+#: src/RunModal.jsx:93
+msgid "Failed to run backend health check."
+msgstr ""
+
+#. translators: 1: completed jobs, 2: total jobs
 #: src/RunModal.jsx:197
+#, js-format
 msgid "Running %1$d of %2$d…"
 msgstr ""
 
+#. translators: %d: site (blog) ID.
 #: src/RunModal.jsx:221
+#, js-format
 msgid "Site %d"
 msgstr ""
 
+#. translators: 1: plugin name, 2: site name
 #: src/RunModal.jsx:241
+#, js-format
 msgid "Activate %1$s on %2$s"
 msgstr ""
 
+#. translators: 1: plugin name, 2: site name
 #: src/RunModal.jsx:246
+#, js-format
 msgid "Deactivate %1$s on %2$s"
 msgstr ""
 
+#. translators: 1: plugin name, 2: site name
 #: src/RunModal.jsx:251
+#, js-format
 msgid "Remove stale entry for %1$s on %2$s"
 msgstr ""
 
+#. translators: 1: plugin name, 2: site name
 #: src/RunModal.jsx:256
+#, js-format
 msgid "Remove dead reference to %1$s on %2$s"
 msgstr ""
 
+#. translators: %1$s: plugin name
 #: src/RunModal.jsx:263
+#, js-format
 msgid "Network activate %1$s"
 msgstr ""
 
+#. translators: %1$s: plugin name
 #: src/RunModal.jsx:268
+#, js-format
 msgid "Network deactivate %1$s"
 msgstr ""
 
+#. translators: %1$s: plugin name
 #: src/RunModal.jsx:273
+#, js-format
 msgid "Network deactivate %1$s (with cleanup)"
 msgstr ""
 
+#. translators: %1$s: plugin name
 #: src/RunModal.jsx:278
+#, js-format
 msgid "Remove dead network reference to %1$s"
 msgstr ""
 
@@ -361,11 +551,15 @@ msgstr ""
 msgid "Clear all"
 msgstr ""
 
+#. translators: 1: number of selected sites, 2: total available sites
 #: src/RunModal.jsx:372
+#, js-format
 msgid "%1$d of %2$d sites selected"
 msgstr ""
 
+#. translators: 1: job count, 2: plugin count
 #: src/RunModal.jsx:398
+#, js-format
 msgid "This will run %1$d operation(s) across %2$d plugin(s)."
 msgstr ""
 
@@ -373,11 +567,15 @@ msgstr ""
 msgid "Running backend health check…"
 msgstr ""
 
+#. translators: 1: runnable jobs, 2: skipped jobs, 3: blocked jobs
 #: src/RunModal.jsx:432
+#, js-format
 msgid "Health check: %1$d runnable, %2$d skipped, %3$d blocked."
 msgstr ""
 
+#. translators: %d: number of additional jobs not shown in the preview
 #: src/RunModal.jsx:453
+#, js-format
 msgid "…and %d more"
 msgstr ""
 
@@ -393,34 +591,12 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
+#. translators: 1: ok, 2: failed, 3: skipped
 #: src/RunModal.jsx:495
+#, js-format
 msgid "%1$d ok, %2$d failed, %3$d skipped."
 msgstr ""
 
 #: src/RunModal.jsx:505
 msgid "Done"
-msgstr ""
-
-#: src/RunModal.jsx:93
-msgid "Failed to run backend health check."
-msgstr ""
-
-#: src/lib.js:20
-msgid "Convert to per-site"
-msgstr ""
-
-#: src/lib.js:24
-msgid "Convert to network"
-msgstr ""
-
-#: src/lib.js:28
-msgid "Off everywhere"
-msgstr ""
-
-#: src/lib.js:29
-msgid "Clean stale entries"
-msgstr ""
-
-#: src/lib.js:33
-msgid "Clean dead references"
 msgstr ""

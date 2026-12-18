@@ -5,7 +5,7 @@
  *               state (network / per-site / off) across all subsites, with stale
  *               dual-state cleanup and an audit log.
  * Plugin URI:   https://beardo.tools/plugins/multisite-activation-console/
- * Version:      1.1.1
+ * Version:      1.2.0
  * Author:       Beardo.Tools
  * Network:      true
  * Requires at least: 7.0
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BEARDO_MAC_VERSION', '1.1.1' );
+define( 'BEARDO_MAC_VERSION', '1.2.0' );
 define( 'BEARDO_MAC_FILE', __FILE__ );
 define( 'BEARDO_MAC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'BEARDO_MAC_URL', plugin_dir_url( __FILE__ ) );

@@ -4,19 +4,77 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Network-admin page: mounts the React app (Activation Matrix + Audit Log
- * tabs). All data flows through the beardo-mac/v1 REST routes.
+ * Network-admin page: a left-hand section nav (the family's standard admin
+ * layout, shared with Close My Store) beside the React app. Each section is a
+ * plain ?tab= link, so it has its own URL and browser title. All data flows
+ * through the beardo-mac/v1 REST routes.
  */
 class Beardo_MAC_Admin {
 
 	const SLUG   = 'beardo-mac-console';
 	const HANDLE = 'beardo-mac-console';
 
+	const TAB_MATRIX = 'matrix';
+	const TAB_AUDIT  = 'audit';
+
 	/**
-	 * Wire the network menu.
+	 * Wire the network menu and the per-section browser title.
 	 */
 	public function register() {
 		add_action( 'network_admin_menu', array( $this, 'add_menu' ) );
+		add_filter( 'admin_title', array( $this, 'admin_title' ) );
+	}
+
+	/**
+	 * Section => label, in display order.
+	 *
+	 * @return array<string,string>
+	 */
+	public function tabs() {
+		return array(
+			self::TAB_MATRIX => __( 'Activation Matrix', 'beardo-multisite-activation-console' ),
+			self::TAB_AUDIT  => __( 'Audit Log', 'beardo-multisite-activation-console' ),
+		);
+	}
+
+	/**
+	 * Section named in the URL. Display only, so no nonce is needed.
+	 *
+	 * @return string
+	 */
+	public function current_tab() {
+		$tab = sanitize_key( wp_unslash( $_GET['tab'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		return isset( $this->tabs()[ $tab ] ) ? $tab : self::TAB_MATRIX;
+	}
+
+	/**
+	 * Browser title of the console: the open section first, so each section
+	 * has its own. Display only, so no nonce is needed.
+	 *
+	 * @param mixed $admin_title Title WordPress built for the screen.
+	 * @return mixed
+	 */
+	public function admin_title( $admin_title ) {
+		$page = sanitize_key( wp_unslash( $_GET['page'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( self::SLUG !== $page || ! is_string( $admin_title ) ) {
+			return $admin_title;
+		}
+		/* translators: 1: name of the open section, 2: the rest of the browser title. */
+		return sprintf( __( '%1$s ‹ %2$s', 'beardo-multisite-activation-console' ), $this->tabs()[ $this->current_tab() ], $admin_title );
+	}
+
+	/**
+	 * URL of one console section. The default section gets the bare page URL.
+	 *
+	 * @param string $tab Section key.
+	 * @return string
+	 */
+	private function tab_url( $tab ) {
+		$args = array( 'page' => self::SLUG );
+		if ( self::TAB_MATRIX !== $tab ) {
+			$args['tab'] = $tab;
+		}
+		return add_query_arg( $args, network_admin_url( 'plugins.php' ) );
 	}
 
 	/**
@@ -93,26 +151,53 @@ class Beardo_MAC_Admin {
 			self::HANDLE,
 			'BEARDO_MAC_DATA',
 			array(
-				'restRoot' => esc_url_raw( rest_url() ),
-				'nonce'    => wp_create_nonce( 'wp_rest' ),
+				'restRoot'          => esc_url_raw( rest_url() ),
+				'nonce'             => wp_create_nonce( 'wp_rest' ),
+				'networkPluginsUrl' => esc_url_raw( network_admin_url( 'plugins.php' ) ),
 			)
 		);
 	}
 
 	/**
-	 * Render the page shell: heading + React root. The Activation Matrix and
-	 * Audit Log tabs render client-side inside #beardo-mac-root. The root
-	 * carries .beardo-mac-console, the class the stylesheet's token layer
-	 * and DataViews overrides are scoped to.
+	 * Render the page shell: heading, section nav and the React mount.
+	 *
+	 * #beardo-mac-root carries .beardo-mac-console, the class the stylesheet's
+	 * token layer and DataViews overrides are scoped to, and admin themes
+	 * (WP Admin Pro) scope their remap to that id, so it wraps both the nav
+	 * and the app. React mounts on the inner #beardo-mac-app and reads the
+	 * open section from its data-tab attribute.
 	 */
 	public function render_page() {
 		if ( ! current_user_can( Beardo_MAC::CAPABILITY ) ) {
 			wp_die( esc_html__( 'You do not have permission to view this page.', 'beardo-multisite-activation-console' ) );
 		}
 
+		$tab = $this->current_tab();
+
 		echo '<div class="wrap">';
 		echo '<h1>' . esc_html__( 'Multisite Activation Console', 'beardo-multisite-activation-console' ) . '</h1>';
-		echo '<div id="beardo-mac-root" class="beardo-mac-console"></div>';
-		echo '</div>';
+		echo '<div id="beardo-mac-root" class="beardo-mac-console">';
+		echo '<div class="beardo-mac-layout">';
+		$this->render_nav( $tab );
+		printf( '<div class="beardo-mac-content"><div id="beardo-mac-app" data-tab="%s"></div></div>', esc_attr( $tab ) );
+		echo '</div></div></div>';
+	}
+
+	/**
+	 * Sections down the left. Plain links, so they work before the app loads.
+	 *
+	 * @param string $current Open section.
+	 */
+	private function render_nav( $current ) {
+		printf( '<nav class="beardo-mac-tabs" aria-label="%s">', esc_attr__( 'Activation Console sections', 'beardo-multisite-activation-console' ) );
+		foreach ( $this->tabs() as $tab => $label ) {
+			printf(
+				'<a class="beardo-mac-tab" href="%s"%s>%s</a>',
+				esc_url( $this->tab_url( $tab ) ),
+				$tab === $current ? ' aria-current="page"' : '',
+				esc_html( $label )
+			);
+		}
+		echo '</nav>';
 	}
 }

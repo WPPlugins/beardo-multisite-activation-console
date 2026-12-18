@@ -248,9 +248,30 @@ class Beardo_MAC_Rest {
 			array(
 				'sites'      => $site_ids,
 				'site_names' => Beardo_MAC_Audit::site_labels( $site_ids ),
+				'site_links' => $this->site_links( $site_ids ),
 				'rows'       => $rows,
 			)
 		);
+	}
+
+	/**
+	 * Where each site lives, so the console can link from a plugin's active
+	 * count straight to the sites running it. link-template functions only,
+	 * which are loaded under REST (wp-admin/includes is not).
+	 *
+	 * @param int[] $site_ids Site IDs.
+	 * @return array<int,array{home:string,plugins:string}>
+	 */
+	private function site_links( array $site_ids ) {
+		$links = array();
+		foreach ( $site_ids as $blog_id ) {
+			$blog_id           = (int) $blog_id;
+			$links[ $blog_id ] = array(
+				'home'    => esc_url_raw( get_home_url( $blog_id, '/' ) ),
+				'plugins' => esc_url_raw( get_admin_url( $blog_id, 'plugins.php' ) ),
+			);
+		}
+		return $links;
 	}
 
 	/**

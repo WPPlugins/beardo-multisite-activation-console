@@ -3,9 +3,9 @@ Contributors: beardotools
 Donate link: https://beardo.tools/donate/
 Tags: multisite, network, plugins, activation, audit
 Requires at least: 7.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -125,6 +125,10 @@ The audit log table is removed. Nothing else on your network is touched — your
 
 == Changelog ==
 
+= 1.2.0 =
+* New: Click a plugin's active-site count (for example "2 / 38") to see exactly which sites it runs on, with a link to each site's Plugins screen and to the site itself. Long lists can be searched by site name or address.
+* New: A cleaner admin layout with the console's sections listed down the left. Each section has its own address, so you can bookmark it.
+
 = 1.1.1 =
 * Security hardening: stale-entry cleanup is refused unless the plugin is still network active, so it can never switch a plugin off on a site without running its deactivation hook.
 * Security hardening: per-site activation is refused for network-only plugins, matching WordPress core.
@@ -151,6 +155,9 @@ The audit log table is removed. Nothing else on your network is touched — your
 This release follows an internal beta series; 1.0.0 is the first version published to WordPress.org.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Shows which sites each plugin is active on, with quick links, plus a new left-hand section layout. No database changes; safe to update.
 
 = 1.1.1 =
 Security hardening release. No database changes; recommended for all users.
